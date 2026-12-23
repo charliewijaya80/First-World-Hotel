@@ -1,0 +1,1380 @@
+<!doctype html>
+<html lang="id" class="h-full bg-slate-50">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistem Pemesanan Hotel - First World Hotel</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: {
+                50: "#eff6ff",
+                100: "#dbeafe",
+                500: "#3b82f6",
+                600: "#2563eb",
+                700: "#1d4ed8",
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <!-- Font Awesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <!-- Google Fonts Inter -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body
+    class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col justify-between"
+  >
+    <!-- Header / Navbar -->
+    <header
+      class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm"
+    >
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between"
+      >
+        <!-- Logo -->
+        <div
+          onclick="navigateTo('home')"
+          class="flex items-center space-x-3 cursor-pointer"
+        >
+          <div
+            class="w-10 h-10 bg-gradient-to-tr from-blue-600 to-primary-500 rounded-xl flex items-center justify-center text-white shadow-lg shadow-blue-500/30"
+          >
+            <i class="fa-solid fa-hotel text-xl"></i>
+          </div>
+          <div>
+            <span
+              class="font-extrabold text-lg tracking-tight bg-gradient-to-r from-blue-600 to-primary-600 bg-clip-text text-transparent block"
+            >
+              FIRST WORLD
+            </span>
+            <span
+              class="text-[10px] font-semibold text-slate-400 tracking-widest uppercase block -mt-1"
+            >
+              RESORT & HOTEL
+            </span>
+          </div>
+        </div>
+
+        <!-- Navigation Links & Actions -->
+        <div class="flex items-center space-x-4">
+          <nav
+            id="main-nav-links"
+            class="hidden md:flex items-center space-x-6 text-sm font-semibold text-slate-600 dark:text-slate-300"
+          >
+            <!-- Dinamis via JS tergantung role (Customer vs Admin) -->
+          </nav>
+
+          <!-- Dark Mode Toggle -->
+          <button
+            onclick="toggleDarkMode()"
+            class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition shadow-inner"
+            title="Ubah Tema"
+          >
+            <i id="theme-icon" class="fa-solid fa-moon text-lg"></i>
+          </button>
+
+          <!-- User Session State -->
+          <div id="auth-nav-container" class="flex items-center space-x-3">
+            <!-- Dinamis via JS -->
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN APP CONTAINER -->
+    <main class="flex-grow">
+      <!-- VIEW: HOME / BERANDA -->
+      <section id="view-home" class="view-section">
+        <!-- Stats Bar Banner Blue -->
+        <div class="bg-blue-600 text-white py-6 shadow-inner">
+          <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center"
+          >
+            <div>
+              <div class="text-2xl sm:text-3xl font-black">15.000+</div>
+              <div
+                class="text-[11px] font-semibold text-blue-100 uppercase tracking-wider mt-0.5"
+              >
+                Tamu Puas & Terlayani
+              </div>
+            </div>
+            <div>
+              <div class="text-2xl sm:text-3xl font-black">4.9 / 5.0</div>
+              <div
+                class="text-[11px] font-semibold text-blue-100 uppercase tracking-wider mt-0.5"
+              >
+                Rating Kepuasan Pelanggan
+              </div>
+            </div>
+            <div>
+              <div class="text-2xl sm:text-3xl font-black">24/7</div>
+              <div
+                class="text-[11px] font-semibold text-blue-100 uppercase tracking-wider mt-0.5"
+              >
+                Layanan Resepsionis & Staf
+              </div>
+            </div>
+            <div>
+              <div class="text-2xl sm:text-3xl font-black">100%</div>
+              <div
+                class="text-[11px] font-semibold text-blue-100 uppercase tracking-wider mt-0.5"
+              >
+                Kemudahan Cek & Pesan
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Banner -->
+        <div
+          class="relative bg-slate-900 text-white overflow-hidden py-16 lg:py-24"
+        >
+          <div
+            class="absolute inset-0 z-0 opacity-40 bg-cover bg-center"
+            style="
+              background-image: url(&quot;https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&q=80&w=1600&quot;);
+            "
+          ></div>
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/60 to-transparent z-0"
+          ></div>
+          <div
+            class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center"
+          >
+            <span
+              class="px-4 py-1.5 rounded-full bg-blue-500/20 text-blue-300 text-xs font-bold uppercase tracking-wider border border-blue-500/30 mb-6 inline-block"
+            >
+              Sistem Reservasi Resmi
+            </span>
+            <h1 class="text-4xl sm:text-6xl font-black tracking-tight mb-6">
+              Pengalaman Menginap Istimewa di
+              <span
+                class="bg-gradient-to-r from-blue-400 via-sky-300 to-indigo-300 bg-clip-text text-transparent"
+                >First World Hotel</span
+              >
+            </h1>
+            <p
+              class="max-w-2xl mx-auto text-slate-300 text-sm sm:text-base leading-relaxed mb-10"
+            >
+              Nikmati fasilitas bintang lima, pemandangan spektakuler, serta
+              kemudahan reservasi kamar secara real-time dan fleksibel.
+            </p>
+
+            <!-- Widget Pencarian Kamar -->
+            <div
+              class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-6 shadow-2xl max-w-3xl mx-auto border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100"
+            >
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="text-left">
+                  <label
+                    class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase mb-1"
+                    >Tipe Kamar</label
+                  >
+                  <select
+                    id="search-type"
+                    class="w-full p-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-primary-500"
+                  >
+                    <option value="all">Semua Tipe Kamar</option>
+                    <option value="Deluxe">Deluxe Room</option>
+                    <option value="Executive">Executive Suite</option>
+                    <option value="Presidential">Presidential Suite</option>
+                    <option value="Family">Family Room</option>
+                  </select>
+                </div>
+                <div class="text-left">
+                  <label
+                    class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase mb-1"
+                    >Tanggal Check-In</label
+                  >
+                  <input
+                    type="date"
+                    id="search-checkin"
+                    class="w-full p-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-primary-500"
+                  />
+                </div>
+                <div class="text-left flex items-end">
+                  <button
+                    onclick="handleSearchRooms()"
+                    class="w-full py-3 bg-primary-600 hover:bg-primary-700 text-white font-bold text-xs rounded-xl shadow-lg shadow-primary-500/30 transition"
+                  >
+                    <i class="fa-solid fa-magnifying-glass mr-2"></i> Cari Kamar
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Katalog Kamar -->
+        <div id="kamar" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+          <div class="text-center mb-12">
+            <span
+              class="text-xs font-bold text-blue-600 uppercase tracking-widest mb-1 block"
+              >Akomodasi Unggulan</span
+            >
+            <h2 class="text-3xl font-extrabold mb-2">
+              Pilihan Kamar & Suite Eksklusif
+            </h2>
+            <p
+              class="text-slate-500 dark:text-slate-400 text-sm max-w-xl mx-auto"
+            >
+              Temukan kamar terbaik yang dirancang khusus untuk kenyamanan
+              istirahat Anda dan keluarga.
+            </p>
+          </div>
+          <div
+            id="room-catalog-grid"
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+          >
+            <!-- Dynamic Cards Rendered via JS -->
+          </div>
+        </div>
+
+        <!-- Section: Fasilitas Hotel -->
+        <div
+          id="fasilitas"
+          class="bg-slate-100 dark:bg-slate-900/50 py-16 border-y border-slate-200 dark:border-slate-800"
+        >
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+              <span
+                class="text-xs font-bold text-blue-600 uppercase tracking-widest mb-1 block"
+                >Fasilitas Hotel</span
+              >
+              <h2 class="text-3xl font-extrabold">
+                Fasilitas Kelas Dunia untuk Anda
+              </h2>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div
+                class="bg-white dark:bg-slate-800 rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-700"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&q=80&w=600"
+                  alt="Infinity Pool"
+                  class="w-full h-40 object-cover rounded-xl mb-4"
+                />
+                <h3 class="font-extrabold text-base mb-1">Infinity Pool</h3>
+                <p
+                  class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed"
+                >
+                  Kolam renang luar ruangan dengan pemandangan cakrawala kota
+                  yang menakjubkan.
+                </p>
+              </div>
+              <div
+                class="bg-white dark:bg-slate-800 rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-700"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80&w=600"
+                  alt="Fine Dining Restaurant"
+                  class="w-full h-40 object-cover rounded-xl mb-4"
+                />
+                <h3 class="font-extrabold text-base mb-1">
+                  Fine Dining Restaurant
+                </h3>
+                <p
+                  class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed"
+                >
+                  Menyajikan hidangan kuliner internasional dan lokal olahan
+                  koki bintang lima.
+                </p>
+              </div>
+              <div
+                class="bg-white dark:bg-slate-800 rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-700"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&q=80&w=600"
+                  alt="Luxury Spa & Wellness"
+                  class="w-full h-40 object-cover rounded-xl mb-4"
+                />
+                <h3 class="font-extrabold text-base mb-1">
+                  Luxury Spa & Wellness
+                </h3>
+                <p
+                  class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed"
+                >
+                  Pusat relaksasi tubuh dan pikiran dengan terapis profesional
+                  berpengalaman.
+                </p>
+              </div>
+              <div
+                class="bg-white dark:bg-slate-800 rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-700"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&q=80&w=600"
+                  alt="Fitness Center 24/7"
+                  class="w-full h-40 object-cover rounded-xl mb-4"
+                />
+                <h3 class="font-extrabold text-base mb-1">
+                  Fitness Center 24/7
+                </h3>
+                <p
+                  class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed"
+                >
+                  Peralatan kebugaran modern lengkap untuk menjaga stamina
+                  harian Anda.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section: Testimoni Tamu -->
+        <div
+          id="testimoni"
+          class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16"
+        >
+          <div class="text-center mb-12">
+            <span
+              class="text-xs font-bold text-blue-600 uppercase tracking-widest mb-1 block"
+              >Testimoni</span
+            >
+            <h2 class="text-3xl font-extrabold">Apa Kata Tamu Kami?</h2>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div
+              class="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-800 flex flex-col justify-between"
+            >
+              <div>
+                <div class="text-amber-400 text-xs mb-3">
+                  <i class="fa-solid fa-star"></i
+                  ><i class="fa-solid fa-star"></i
+                  ><i class="fa-solid fa-star"></i
+                  ><i class="fa-solid fa-star"></i
+                  ><i class="fa-solid fa-star"></i>
+                </div>
+                <p
+                  class="text-xs text-slate-600 dark:text-slate-300 italic mb-6 leading-relaxed"
+                >
+                  "Proses pemesanan sangat mudah dan cepat. Pengecekan
+                  ketersediaan kamar secara real-time sangat membantu perjalanan
+                  bisnis saya di First World Hotel."
+                </p>
+              </div>
+              <div class="flex items-center space-x-3">
+                <div
+                  class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center font-bold text-white text-xs"
+                >
+                  FL
+                </div>
+                <div>
+                  <h4 class="font-bold text-xs">Freddlie Lyn</h4>
+                  <span class="text-[10px] text-slate-400"
+                    >Eksekutif & Pebisnis</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-800 flex flex-col justify-between"
+            >
+              <div>
+                <div class="text-amber-400 text-xs mb-3">
+                  <i class="fa-solid fa-star"></i
+                  ><i class="fa-solid fa-star"></i
+                  ><i class="fa-solid fa-star"></i
+                  ><i class="fa-solid fa-star"></i
+                  ><i class="fa-solid fa-star"></i>
+                </div>
+                <p
+                  class="text-xs text-slate-600 dark:text-slate-300 italic mb-6 leading-relaxed"
+                >
+                  "Fasilitas kamar sangat mewah, bersih, dan pelayanannya amat
+                  ramah. Sistem self-service bookingnya luar biasa praktis."
+                </p>
+              </div>
+              <div class="flex items-center space-x-3">
+                <div
+                  class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center font-bold text-white text-xs"
+                >
+                  CW
+                </div>
+                <div>
+                  <h4 class="font-bold text-xs">Charlie Wijaya</h4>
+                  <span class="text-[10px] text-slate-400"
+                    >Content Creator</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-800 flex flex-col justify-between"
+            >
+              <div>
+                <div class="text-amber-400 text-xs mb-3">
+                  <i class="fa-solid fa-star"></i
+                  ><i class="fa-solid fa-star"></i
+                  ><i class="fa-solid fa-star"></i
+                  ><i class="fa-solid fa-star"></i
+                  ><i class="fa-solid fa-star"></i>
+                </div>
+                <p
+                  class="text-xs text-slate-600 dark:text-slate-300 italic mb-6 leading-relaxed"
+                >
+                  "Sangat direkomendasikan untuk liburan keluarga. Fitur
+                  pembatalan dan manajemen refundnya jelas dan melegakan."
+                </p>
+              </div>
+              <div class="flex items-center space-x-3">
+                <div
+                  class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center font-bold text-white text-xs"
+                >
+                  ST
+                </div>
+                <div>
+                  <h4 class="font-bold text-xs">Stanley</h4>
+                  <span class="text-[10px] text-slate-400">Entrepreneur</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: AUTH (LOGIN / REGISTER / FORGOT) -->
+      <section
+        id="view-auth"
+        class="view-section hidden max-w-md mx-auto px-4 py-16"
+      >
+        <div
+          class="bg-white dark:bg-slate-900 rounded-3xl p-8 shadow-xl border border-slate-200 dark:border-slate-800"
+        >
+          <!-- Role Switcher (Pelanggan vs Staf) -->
+          <div
+            id="auth-role-switcher"
+            class="flex p-1 bg-slate-100 dark:bg-slate-800 rounded-xl mb-6 text-xs font-bold"
+          >
+            <button
+              type="button"
+              id="tab-role-customer"
+              onclick="switchAuthRole('customer')"
+              class="flex-1 py-2.5 rounded-lg bg-white dark:bg-slate-700 shadow-sm transition"
+            >
+              <i class="fa-solid fa-user mr-1.5"></i> Pelanggan
+            </button>
+            <button
+              type="button"
+              id="tab-role-staff"
+              onclick="switchAuthRole('staff')"
+              class="flex-1 py-2.5 rounded-lg text-slate-500 hover:text-white transition"
+            >
+              <i class="fa-solid fa-user-shield mr-1.5"></i> Staf / Admin
+            </button>
+          </div>
+
+          <!-- Mode Switcher (Login vs Register) -->
+          <div
+            id="customer-mode-switch"
+            class="flex justify-center space-x-6 text-sm font-bold mb-6 border-b border-slate-100 dark:border-slate-800 pb-3"
+          >
+            <button
+              type="button"
+              id="mode-btn-login"
+              onclick="switchAuthMode('login')"
+              class="text-primary-600 dark:text-primary-400 border-b-2 border-primary-600 pb-1"
+            >
+              Masuk
+            </button>
+            <button
+              type="button"
+              id="mode-btn-register"
+              onclick="switchAuthMode('register')"
+              class="hover:text-primary-600 pb-1 text-slate-500"
+            >
+              Daftar Baru
+            </button>
+          </div>
+
+          <h2 id="auth-title" class="text-2xl font-extrabold mb-1 text-center">
+            Masuk Akun Pelanggan
+          </h2>
+          <p id="auth-subtitle" class="text-xs text-slate-500 text-center mb-6">
+            Kelola reservasi hotel Anda dengan mudah
+          </p>
+
+          <!-- Auth Form -->
+          <form
+            id="auth-form"
+            onsubmit="handleAuthSubmit(event)"
+            class="space-y-4"
+          >
+            <div id="field-name-container" class="hidden">
+              <label
+                class="block text-xs font-bold text-slate-500 uppercase mb-1"
+                >Nama Lengkap</label
+              >
+              <input
+                type="text"
+                id="auth-name"
+                class="w-full p-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-primary-500"
+                placeholder="Masukkan nama Anda"
+              />
+            </div>
+
+            <div>
+              <label
+                class="block text-xs font-bold text-slate-500 uppercase mb-1"
+                >Alamat Email</label
+              >
+              <input
+                type="email"
+                id="auth-email"
+                required
+                class="w-full p-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-primary-500"
+                placeholder="nama@email.com"
+              />
+            </div>
+
+            <div id="field-phone-container" class="hidden">
+              <label
+                class="block text-xs font-bold text-slate-500 uppercase mb-1"
+                >Nomor Telepon</label
+              >
+              <input
+                type="tel"
+                id="auth-phone"
+                class="w-full p-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-primary-500"
+                placeholder="08123456789"
+              />
+            </div>
+
+            <div>
+              <div class="flex justify-between items-center mb-1">
+                <label class="block text-xs font-bold text-slate-500 uppercase"
+                  >Kata Sandi</label
+                >
+                <button
+                  type="button"
+                  onclick="showForgotPassword()"
+                  class="text-xs text-primary-600 hover:underline"
+                >
+                  Lupa Password?
+                </button>
+              </div>
+              <input
+                type="password"
+                id="auth-password"
+                required
+                class="w-full p-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-primary-500"
+                placeholder="••••••••"
+              />
+            </div>
+
+            <!-- Notice Credential Hint for Admin -->
+            <div
+              id="admin-credentials-hint"
+              class="hidden p-3 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/50 rounded-xl text-[11px] text-amber-700 dark:text-amber-300 font-medium"
+            >
+              <i class="fa-solid fa-circle-info mr-1"></i>
+              <strong>Kredensial Demo Admin:</strong><br />
+              Email: <code class="font-bold">admin@firstworld.com</code><br />
+              Password: <code class="font-bold">admin123</code>
+            </div>
+
+            <button
+              type="submit"
+              id="auth-submit-btn"
+              class="w-full py-3.5 bg-primary-600 hover:bg-primary-700 text-white font-bold text-xs rounded-xl shadow-lg shadow-primary-500/30 transition mt-2"
+            >
+              Masuk Akun
+            </button>
+          </form>
+
+          <!-- Forgot Password Form -->
+          <form
+            id="forgot-password-form"
+            onsubmit="handleForgotPassword(event)"
+            class="space-y-4 hidden"
+          >
+            <div>
+              <label
+                class="block text-xs font-bold text-slate-500 uppercase mb-1"
+                >Alamat Email Terdaftar</label
+              >
+              <input
+                type="email"
+                id="forgot-email"
+                required
+                class="w-full p-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs"
+                placeholder="nama@email.com"
+              />
+            </div>
+            <button
+              type="submit"
+              class="w-full py-3.5 bg-primary-600 hover:bg-primary-700 text-white font-bold text-xs rounded-xl shadow-md transition"
+            >
+              Kirim Link Pemulihan
+            </button>
+            <button
+              type="button"
+              onclick="backToLogin()"
+              class="w-full py-2 text-xs text-slate-500 hover:underline"
+            >
+              Kembali ke Halaman Login
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- VIEW: CUSTOMER DASHBOARD -->
+      <section
+        id="view-customer-dashboard"
+        class="view-section hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12"
+      >
+        <div
+          class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 dark:border-slate-800 mb-8 flex justify-between items-center"
+        >
+          <div>
+            <h2 id="cust-welcome-title" class="text-2xl font-extrabold mb-1">
+              Selamat Datang!
+            </h2>
+            <p class="text-xs text-slate-500">
+              Kelola riwayat reservasi dan pemesanan kamar Anda di sini.
+            </p>
+          </div>
+          <button
+            onclick="handleLogout()"
+            class="px-4 py-2 bg-rose-500/10 text-rose-600 font-bold text-xs rounded-xl hover:bg-rose-500/20 transition"
+          >
+            <i class="fa-solid fa-right-from-bracket mr-1.5"></i> Keluar
+          </button>
+        </div>
+
+        <div
+          class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 dark:border-slate-800"
+        >
+          <h3 class="font-extrabold text-lg mb-6 flex items-center">
+            <i class="fa-solid fa-receipt text-primary-600 mr-2.5"></i> Riwayat
+            Pemesanan Kamar Saya
+          </h3>
+          <div id="customer-bookings-list" class="space-y-4">
+            <!-- Dynamic Content via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: STAFF / ADMIN DASHBOARD -->
+      <section
+        id="view-staff-dashboard"
+        class="view-section hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12"
+      >
+        <!-- Metric Summary -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+          <div
+            class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm"
+          >
+            <div class="text-xs font-bold text-slate-400 uppercase">
+              Total Kamar
+            </div>
+            <div
+              id="stat-total-rooms"
+              class="text-2xl font-black text-slate-900 dark:text-slate-100 mt-1"
+            >
+              0
+            </div>
+          </div>
+          <div
+            class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm"
+          >
+            <div class="text-xs font-bold text-slate-400 uppercase">
+              Kamar Tersedia
+            </div>
+            <div
+              id="stat-avail-rooms"
+              class="text-2xl font-black text-emerald-600 mt-1"
+            >
+              0
+            </div>
+          </div>
+          <div
+            class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm"
+          >
+            <div class="text-xs font-bold text-slate-400 uppercase">
+              Total Pemesanan
+            </div>
+            <div
+              id="stat-total-bookings"
+              class="text-2xl font-black text-primary-600 mt-1"
+            >
+              0
+            </div>
+          </div>
+          <div
+            class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm"
+          >
+            <div class="text-xs font-bold text-slate-400 uppercase">
+              Pengajuan Refund
+            </div>
+            <div
+              id="stat-pending-refunds"
+              class="text-2xl font-black text-amber-500 mt-1"
+            >
+              0
+            </div>
+          </div>
+        </div>
+
+        <!-- Staff Tab Nav -->
+        <div
+          class="bg-white dark:bg-slate-900 rounded-3xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden"
+        >
+          <div
+            class="flex border-b border-slate-200 dark:border-slate-800 text-xs font-bold"
+          >
+            <button
+              id="staff-tab-rooms"
+              onclick="switchStaffTab('rooms')"
+              class="py-4 px-6 border-b-2 border-primary-600 text-primary-600"
+            >
+              Kelola Kamar
+            </button>
+            <button
+              id="staff-tab-bookings"
+              onclick="switchStaffTab('bookings')"
+              class="py-4 px-6 text-slate-500 hover:text-slate-900 dark:hover:text-white"
+            >
+              Data Pemesanan
+            </button>
+            <button
+              id="staff-tab-refunds"
+              onclick="switchStaffTab('refunds')"
+              class="py-4 px-6 text-slate-500 hover:text-slate-900 dark:hover:text-white"
+            >
+              Kelola Refund
+            </button>
+          </div>
+
+          <div class="p-6">
+            <!-- Subtab Kamar -->
+            <div id="staff-content-rooms" class="staff-tab-content">
+              <div class="flex justify-between items-center mb-6">
+                <h3 class="font-extrabold text-base">Daftar Kamar Hotel</h3>
+                <button
+                  onclick="openAddRoomModal()"
+                  class="px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white font-bold text-xs rounded-xl transition"
+                >
+                  <i class="fa-solid fa-plus mr-1"></i> Tambah Kamar Baru
+                </button>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs border-collapse">
+                  <thead>
+                    <tr
+                      class="border-b border-slate-200 dark:border-slate-800 text-slate-400 uppercase"
+                    >
+                      <th class="p-3">Nama Kamar</th>
+                      <th class="p-3">Harga</th>
+                      <th class="p-3">Fasilitas</th>
+                      <th class="p-3">Status</th>
+                      <th class="p-3 text-right">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody
+                    id="staff-rooms-table"
+                    class="divide-y divide-slate-100 dark:divide-slate-800"
+                  ></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Subtab Pemesanan -->
+            <div id="staff-content-bookings" class="staff-tab-content hidden">
+              <div class="flex justify-between items-center mb-6">
+                <h3 class="font-extrabold text-base">
+                  Data Pemesanan Pelanggan
+                </h3>
+                <button
+                  onclick="exportAdminCSV()"
+                  class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl transition"
+                >
+                  <i class="fa-solid fa-file-csv mr-1"></i> Ekspor CSV
+                </button>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs border-collapse">
+                  <thead>
+                    <tr
+                      class="border-b border-slate-200 dark:border-slate-800 text-slate-400 uppercase"
+                    >
+                      <th class="p-3">Kode / Tamu</th>
+                      <th class="p-3">Kamar</th>
+                      <th class="p-3">Tanggal Stay</th>
+                      <th class="p-3">Total</th>
+                      <th class="p-3">Status</th>
+                      <th class="p-3 text-right">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody
+                    id="staff-bookings-table"
+                    class="divide-y divide-slate-100 dark:divide-slate-800"
+                  ></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Subtab Refund -->
+            <div id="staff-content-refunds" class="staff-tab-content hidden">
+              <h3 class="font-extrabold text-base mb-6">
+                Daftar Pengajuan Refund Pembatalan
+              </h3>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs border-collapse">
+                  <thead>
+                    <tr
+                      class="border-b border-slate-200 dark:border-slate-800 text-slate-400 uppercase"
+                    >
+                      <th class="p-3">Kode Booking</th>
+                      <th class="p-3">Pelanggan</th>
+                      <th class="p-3">Jumlah & Alasan</th>
+                      <th class="p-3">Status</th>
+                      <th class="p-3 text-right">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody
+                    id="staff-refunds-table"
+                    class="divide-y divide-slate-100 dark:divide-slate-800"
+                  ></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer
+      class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-12 text-xs text-slate-500"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8 text-left">
+          <div>
+            <div class="flex items-center space-x-2.5 mb-3">
+              <div
+                class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white"
+              >
+                <i class="fa-solid fa-hotel text-sm"></i>
+              </div>
+              <span
+                class="font-extrabold text-base text-slate-800 dark:text-slate-100"
+                >FIRST WORLD</span
+              >
+            </div>
+            <p
+              class="text-xs leading-relaxed text-slate-500 dark:text-slate-400"
+            >
+              First World Hotel menyediakan layanan reservasi kamar komprehensif
+              dengan standar pengalaman menginap bintang lima kelas dunia.
+            </p>
+            <span class="text-[10px] text-blue-600 font-semibold block mt-3"
+              >Proyek Sistem Informasi Hotel</span
+            >
+          </div>
+
+          <div>
+            <h4
+              class="font-extrabold text-slate-800 dark:text-slate-100 uppercase mb-3 text-[11px] tracking-wider"
+            >
+              NAVIGASI UTAMA
+            </h4>
+            <ul class="space-y-2 text-xs text-slate-500 dark:text-slate-400">
+              <li>
+                <a
+                  href="#"
+                  onclick="
+                    navigateTo('home');
+                    return false;
+                  "
+                  class="hover:text-blue-600"
+                  >Beranda Resort</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#kamar"
+                  onclick="
+                    if (state.currentView !== 'home') {
+                      navigateTo('home');
+                    }
+                    setTimeout(() => {
+                      location.href = '#kamar';
+                    }, 100);
+                    return false;
+                  "
+                  class="hover:text-blue-600"
+                  >Daftar Kamar & Suite</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#fasilitas"
+                  onclick="
+                    if (state.currentView !== 'home') {
+                      navigateTo('home');
+                    }
+                    setTimeout(() => {
+                      location.href = '#fasilitas';
+                    }, 100);
+                    return false;
+                  "
+                  class="hover:text-blue-600"
+                  >Fasilitas Hotel</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#testimoni"
+                  onclick="
+                    if (state.currentView !== 'home') {
+                      navigateTo('home');
+                    }
+                    setTimeout(() => {
+                      location.href = '#testimoni';
+                    }, 100);
+                    return false;
+                  "
+                  class="hover:text-blue-600"
+                  >Ulasan & Ulasan Tamu</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4
+              class="font-extrabold text-slate-800 dark:text-slate-100 uppercase mb-3 text-[11px] tracking-wider"
+            >
+              KONTAK & LOKASI
+            </h4>
+            <ul class="space-y-2 text-xs text-slate-500 dark:text-slate-400">
+              <li class="flex items-center space-x-2">
+                <i class="fa-solid fa-location-dot text-blue-600"></i
+                ><span>Resort World Boulevard, Genting Highlands</span>
+              </li>
+              <li class="flex items-center space-x-2">
+                <i class="fa-solid fa-phone text-blue-600"></i
+                ><span>+62 21 5555 8889</span>
+              </li>
+              <li class="flex items-center space-x-2">
+                <i class="fa-solid fa-envelope text-blue-600"></i
+                ><span>reservation@firstworld.com</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div
+          class="border-t border-slate-100 dark:border-slate-800 pt-6 text-center text-[11px] text-slate-400"
+        >
+          <p>
+            &copy; 2026 First World Hotel & Resort. All rights reserved.
+            Developed for Testing & Implementation (Group 5).
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- MODAL: PEMESANAN KAMAR -->
+    <div
+      id="modal-booking"
+      class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm hidden flex items-center justify-center p-4"
+    >
+      <div
+        class="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-800 relative"
+      >
+        <button
+          onclick="closeBookingModal()"
+          class="absolute top-6 right-6 text-slate-400 hover:text-slate-600"
+        >
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+        <h3 id="modal-room-title" class="text-xl font-extrabold mb-1">
+          Pesan Kamar
+        </h3>
+        <p class="text-xs text-slate-400 mb-6">
+          Lengkapi data reservasi untuk mengonfirmasi pesanan Anda.
+        </p>
+
+        <form onsubmit="confirmBooking(event)" class="space-y-4">
+          <input type="hidden" id="book-room-id" />
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label
+                class="block text-xs font-bold text-slate-500 uppercase mb-1"
+                >Check-In</label
+              >
+              <input
+                type="date"
+                id="book-checkin"
+                required
+                onchange="calculateBookingTotal()"
+                class="w-full p-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs"
+              />
+            </div>
+            <div>
+              <label
+                class="block text-xs font-bold text-slate-500 uppercase mb-1"
+                >Check-Out</label
+              >
+              <input
+                type="date"
+                id="book-checkout"
+                required
+                onchange="calculateBookingTotal()"
+                class="w-full p-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-500 uppercase mb-1"
+              >Nama Pemesan</label
+            >
+            <input
+              type="text"
+              id="book-name"
+              required
+              class="w-full p-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs"
+              placeholder="Nama sesuai KTP"
+            />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label
+                class="block text-xs font-bold text-slate-500 uppercase mb-1"
+                >Email</label
+              >
+              <input
+                type="email"
+                id="book-email"
+                required
+                class="w-full p-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs"
+                placeholder="email@domain.com"
+              />
+            </div>
+            <div>
+              <label
+                class="block text-xs font-bold text-slate-500 uppercase mb-1"
+                >No. HP / WA</label
+              >
+              <input
+                type="tel"
+                id="book-phone"
+                required
+                class="w-full p-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs"
+                placeholder="08123456789"
+              />
+            </div>
+          </div>
+
+          <!-- Add-ons -->
+          <div
+            class="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-2 text-xs"
+          >
+            <span class="font-bold block mb-1"
+              >Layanan Tambahan (Opsional):</span
+            >
+            <label class="flex items-center space-x-2">
+              <input
+                type="checkbox"
+                id="addon-breakfast"
+                onchange="calculateBookingTotal()"
+                class="rounded text-primary-600"
+              />
+              <span>Sarapan Pagi (+Rp 150.000/hari)</span>
+            </label>
+            <label class="flex items-center space-x-2">
+              <input
+                type="checkbox"
+                id="addon-extrabed"
+                onchange="calculateBookingTotal()"
+                class="rounded text-primary-600"
+              />
+              <span>Extra Bed (+Rp 250.000)</span>
+            </label>
+            <label class="flex items-center space-x-2">
+              <input
+                type="checkbox"
+                id="addon-shuttle"
+                onchange="calculateBookingTotal()"
+                class="rounded text-primary-600"
+              />
+              <span>Antar Jemput Bandara (+Rp 200.000)</span>
+            </label>
+          </div>
+
+          <!-- Pembayaran -->
+          <div>
+            <label class="block text-xs font-bold text-slate-500 uppercase mb-1"
+              >Metode Pembayaran</label
+            >
+            <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
+              <label
+                class="p-3 border border-slate-200 dark:border-slate-700 rounded-xl flex items-center space-x-2 cursor-pointer"
+              >
+                <input
+                  type="radio"
+                  name="payment_method"
+                  value="BCA Virtual Account"
+                  checked
+                  class="text-primary-600"
+                />
+                <span>BCA VA</span>
+              </label>
+              <label
+                class="p-3 border border-slate-200 dark:border-slate-700 rounded-xl flex items-center space-x-2 cursor-pointer"
+              >
+                <input
+                  type="radio"
+                  name="payment_method"
+                  value="QRIS / E-Wallet"
+                  class="text-primary-600"
+                />
+                <span>QRIS Instant</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Total Calculation Display -->
+          <div
+            class="p-4 bg-primary-50 dark:bg-primary-950/30 rounded-2xl border border-primary-100 dark:border-primary-900 flex justify-between items-center"
+          >
+            <div>
+              <span class="text-[10px] text-slate-400 uppercase font-bold block"
+                >Total Biaya Reservasi</span
+              >
+              <span
+                id="price-detail-text"
+                class="text-xs font-medium text-slate-500"
+                >1 malam</span
+              >
+            </div>
+            <span
+              id="booking-total-display"
+              class="text-xl font-black text-primary-600 dark:text-primary-400"
+              >Rp 0</span
+            >
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-3.5 bg-primary-600 hover:bg-primary-700 text-white font-bold text-xs rounded-xl shadow-lg shadow-primary-500/30 transition"
+          >
+            Konfirmasi & Selesaikan Pemesanan
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL: E-TICKET RECEIPT -->
+    <div
+      id="modal-eticket"
+      class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm hidden flex items-center justify-center p-4"
+    >
+      <div
+        class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-800 text-center"
+      >
+        <div
+          class="w-16 h-16 bg-emerald-500/10 text-emerald-500 rounded-full flex items-center justify-center text-3xl mx-auto mb-4"
+        >
+          <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <h3 class="text-xl font-extrabold mb-1">
+          E-Ticket Reservasi Berhasil!
+        </h3>
+        <p class="text-xs text-slate-400 mb-6">
+          Terima kasih telah memilih First World Hotel.
+        </p>
+
+        <div
+          id="eticket-content"
+          class="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 text-left text-xs space-y-2 mb-6"
+        ></div>
+
+        <button
+          onclick="closeEticketModal()"
+          class="w-full py-3 bg-primary-600 hover:bg-primary-700 text-white font-bold text-xs rounded-xl shadow-md transition"
+        >
+          Tutup & Lihat Dashboard
+        </button>
+      </div>
+    </div>
+
+    <!-- MODAL: TAMBAH / EDIT KAMAR (STAFF) -->
+    <div
+      id="modal-room-form"
+      class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm hidden flex items-center justify-center p-4"
+    >
+      <div
+        class="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-800 relative max-h-[90vh] overflow-y-auto"
+      >
+        <button
+          onclick="closeRoomModal()"
+          class="absolute top-6 right-6 text-slate-400 hover:text-slate-600"
+        >
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+        <h3 id="modal-room-form-title" class="text-xl font-extrabold mb-6">
+          Tambah Kamar Baru
+        </h3>
+
+        <form onsubmit="saveRoomData(event)" class="space-y-4">
+          <input type="hidden" id="form-room-id" />
+          <div>
+            <label class="block text-xs font-bold text-slate-500 uppercase mb-1"
+              >Nama Kamar</label
+            >
+            <input
+              type="text"
+              id="form-room-name"
+              required
+              class="w-full p-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs"
+              placeholder="misal: Deluxe King Room"
+            />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-500 uppercase mb-1"
+              >Harga per Malam (Rp)</label
+            >
+            <input
+              type="number"
+              id="form-room-price"
+              required
+              class="w-full p-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs"
+              placeholder="750000"
+            />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-500 uppercase mb-1"
+              >Fasilitas Utama</label
+            >
+            <input
+              type="text"
+              id="form-room-facilities"
+              required
+              class="w-full p-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs"
+              placeholder="King Bed, AC, Smart TV, WiFi"
+            />
+          </div>
+
+          <!-- Pilihan Foto Kamar Interaktif -->
+          <div>
+            <label class="block text-xs font-bold text-slate-500 uppercase mb-2"
+              >Pilih Foto Galeri Kamar</label
+            >
+            <input type="hidden" id="form-room-img" />
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-2">
+              <div
+                onclick="
+                  selectRoomImage(
+                    'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&q=80&w=800',
+                    this,
+                  )
+                "
+                class="room-img-option cursor-pointer rounded-xl overflow-hidden border-2 border-transparent hover:border-primary-600 relative group transition"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&q=80&w=300"
+                  class="w-full h-20 object-cover"
+                />
+                <div
+                  class="absolute inset-0 bg-primary-600/20 opacity-0 group-[.selected]:opacity-100 flex items-center justify-center transition"
+                >
+                  <i class="fa-solid fa-circle-check text-white text-lg"></i>
+                </div>
+              </div>
+              <div
+                onclick="
+                  selectRoomImage(
+                    'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&q=80&w=800',
+                    this,
+                  )
+                "
+                class="room-img-option cursor-pointer rounded-xl overflow-hidden border-2 border-transparent hover:border-primary-600 relative group transition"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&q=80&w=300"
+                  class="w-full h-20 object-cover"
+                />
+                <div
+                  class="absolute inset-0 bg-primary-600/20 opacity-0 group-[.selected]:opacity-100 flex items-center justify-center transition"
+                >
+                  <i class="fa-solid fa-circle-check text-white text-lg"></i>
+                </div>
+              </div>
+              <div
+                onclick="
+                  selectRoomImage(
+                    'https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&q=80&w=800',
+                    this,
+                  )
+                "
+                class="room-img-option cursor-pointer rounded-xl overflow-hidden border-2 border-transparent hover:border-primary-600 relative group transition"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&q=80&w=300"
+                  class="w-full h-20 object-cover"
+                />
+                <div
+                  class="absolute inset-0 bg-primary-600/20 opacity-0 group-[.selected]:opacity-100 flex items-center justify-center transition"
+                >
+                  <i class="fa-solid fa-circle-check text-white text-lg"></i>
+                </div>
+              </div>
+              <div
+                onclick="
+                  selectRoomImage(
+                    'https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&q=80&w=800',
+                    this,
+                  )
+                "
+                class="room-img-option cursor-pointer rounded-xl overflow-hidden border-2 border-transparent hover:border-primary-600 relative group transition"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&q=80&w=300"
+                  class="w-full h-20 object-cover"
+                />
+                <div
+                  class="absolute inset-0 bg-primary-600/20 opacity-0 group-[.selected]:opacity-100 flex items-center justify-center transition"
+                >
+                  <i class="fa-solid fa-circle-check text-white text-lg"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            id="form-room-submit-btn"
+            class="w-full py-3.5 bg-primary-600 hover:bg-primary-700 text-white font-bold text-xs rounded-xl shadow-md transition mt-2"
+          >
+            Simpan Kamar Baru
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- External JavaScript File Link -->
+    <script src="script.js"></script>
+  </body>
+</html>
